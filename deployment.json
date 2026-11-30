@@ -1,0 +1,9 @@
+{
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "sdk": "genlayer-js@2.0.0",
+  "address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+  "transaction": "0x12586af32de073cb0ea212bf29c04f2b84282deeed787e35afd5a1b90a875594",
+  "sourceSha256": "0b4806606b9c549c67ece3c81f790a99ad753ddc0d215fbceda02613e2e3ef7a",
+  "source": "contracts/beacon_queue.py"
+}

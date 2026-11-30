@@ -1,0 +1,568 @@
+{
+  "network": {
+    "chainId": 61999,
+    "rpc": "https://studio.genlayer.com/api",
+    "sdk": "genlayer-js@2.0.0"
+  },
+  "startedAt": "2026-11-30T12:02:34.353Z",
+  "operations": {
+    "lock": {
+      "function": "lock",
+      "args": [
+        "workshop-admission",
+        "[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3\",\"0x698f2eba8819e53a899425de5c343d8d921479ec\",\"0xccc0381b13cec98e58f28954e9fa837c08d50e16\"]",
+        1
+      ],
+      "actor": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+      "hash": "0xb17c73126f3f8b6191e2d03f30a37ea672819421746c4cdcf4deec2dc5e73eaf",
+      "expected": "SUCCESS",
+      "receipt": {
+        "hash": "0xb17c73126f3f8b6191e2d03f30a37ea672819421746c4cdcf4deec2dc5e73eaf",
+        "from_address": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "created_at": "2026-11-30T12:04:22.714702+00:00",
+        "nonce": 1,
+        "consensus_data": {
+          "votes": {
+            "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+            "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+            "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+            "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+            "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "SUCCESS",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "return",
+                "readable": "\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\""
+              }
+            },
+            {
+              "execution_result": "SUCCESS",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "return",
+                "readable": "\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\""
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"lock\"\"args\":[\"workshop-admission\",\"[\\\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3\\\",\\\"0x698f2eba8819e53a899425de5c343d8d921479ec\\\",\\\"0xccc0381b13cec98e58f28954e9fa837c08d50e16\\\"]\",1,]}"
+      },
+      "observed": "SUCCESS"
+    },
+    "reject-relock": {
+      "function": "lock",
+      "args": [
+        "workshop-admission",
+        "[\"0xccc0381b13cec98e58f28954e9fa837c08d50e16\",\"0x698f2eba8819e53a899425de5c343d8d921479ec\",\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3\"]",
+        2
+      ],
+      "actor": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+      "hash": "0x76ac7a0cbb4088bb4a6fffa034504dc31d396b30cb2f4792cfb5f662b470edd0",
+      "expected": "FAILURE",
+      "receipt": {
+        "hash": "0x76ac7a0cbb4088bb4a6fffa034504dc31d396b30cb2f4792cfb5f662b470edd0",
+        "from_address": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_ERROR",
+        "created_at": "2026-11-30T12:05:04.553562+00:00",
+        "nonce": 2,
+        "consensus_data": {
+          "votes": {
+            "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+            "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+            "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "ERROR",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            },
+            {
+              "execution_result": "ERROR",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"lock\"\"args\":[\"workshop-admission\",\"[\\\"0xccc0381b13cec98e58f28954e9fa837c08d50e16\\\",\\\"0x698f2eba8819e53a899425de5c343d8d921479ec\\\",\\\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3\\\"]\",2,]}"
+      },
+      "observed": "FAILURE"
+    },
+    "rank": {
+      "function": "rank",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission"
+      ],
+      "actor": "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+      "hash": "0xb5509ac7ac7578fe5d9836c946e6548618df77c0a015dd3fc53d3c3740ad2b7f",
+      "expected": "SUCCESS",
+      "receipt": {
+        "hash": "0xb5509ac7ac7578fe5d9836c946e6548618df77c0a015dd3fc53d3c3740ad2b7f",
+        "from_address": "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "created_at": "2026-11-30T12:06:38.465273+00:00",
+        "consensus_data": {
+          "votes": {
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+            "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "SUCCESS",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            },
+            {
+              "execution_result": "SUCCESS",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"rank\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",]}"
+      },
+      "observed": "SUCCESS"
+    },
+    "reject-out-of-order": {
+      "function": "respond",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission",
+        true
+      ],
+      "actor": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+      "hash": "0x3fc3a877595391d6184a5d5110690971f10a6911eccb4e8f91777e2fb34067cb",
+      "expected": "FAILURE",
+      "receipt": {
+        "hash": "0x3fc3a877595391d6184a5d5110690971f10a6911eccb4e8f91777e2fb34067cb",
+        "from_address": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_ERROR",
+        "created_at": "2026-11-30T12:07:23.846986+00:00",
+        "nonce": 3,
+        "consensus_data": {
+          "votes": {
+            "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "ERROR",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            },
+            {
+              "execution_result": "ERROR",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"respond\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",true,]}"
+      },
+      "observed": "FAILURE"
+    },
+    "reject-re-rank": {
+      "function": "rank",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission"
+      ],
+      "actor": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+      "hash": "0x2cea22fd16cb5f09e3f143fb62f8913dfc27bc2bb145b7b11b24841e4ba12323",
+      "expected": "FAILURE",
+      "receipt": {
+        "hash": "0x2cea22fd16cb5f09e3f143fb62f8913dfc27bc2bb145b7b11b24841e4ba12323",
+        "from_address": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_ERROR",
+        "created_at": "2026-11-30T12:07:28.508914+00:00",
+        "consensus_data": {
+          "votes": {
+            "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+            "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+            "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+            "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "ERROR",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            },
+            {
+              "execution_result": "ERROR",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"rank\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",]}"
+      },
+      "observed": "FAILURE"
+    },
+    "decline": {
+      "function": "respond",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission",
+        false
+      ],
+      "actor": "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+      "hash": "0x44343f3260c9a5a752f55fd39f4fc273e97f4d6dae4ed97c00ad618c18ff2b43",
+      "expected": "SUCCESS",
+      "receipt": {
+        "hash": "0x44343f3260c9a5a752f55fd39f4fc273e97f4d6dae4ed97c00ad618c18ff2b43",
+        "from_address": "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "created_at": "2026-11-30T12:08:05.698811+00:00",
+        "nonce": 1,
+        "consensus_data": {
+          "votes": {
+            "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+            "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+            "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+            "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "SUCCESS",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            },
+            {
+              "execution_result": "SUCCESS",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"respond\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",false,]}"
+      },
+      "observed": "SUCCESS"
+    },
+    "claim": {
+      "function": "respond",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission",
+        true
+      ],
+      "actor": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+      "hash": "0x6fa5ad812eb930deab91d9be597f0de3eb50904e5a71ca85fc7e022af2fb51a5",
+      "expected": "SUCCESS",
+      "receipt": {
+        "hash": "0x6fa5ad812eb930deab91d9be597f0de3eb50904e5a71ca85fc7e022af2fb51a5",
+        "from_address": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_RETURN",
+        "created_at": "2026-11-30T12:08:43.065281+00:00",
+        "nonce": 1,
+        "consensus_data": {
+          "votes": {
+            "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+            "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+            "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+            "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "SUCCESS",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            },
+            {
+              "execution_result": "SUCCESS",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "return",
+                "readable": "null"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"respond\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",true,]}"
+      },
+      "observed": "SUCCESS"
+    },
+    "reject-double-claim": {
+      "function": "respond",
+      "args": [
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission",
+        true
+      ],
+      "actor": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+      "hash": "0x8dd91ea3b969d0395484729890e031a24a261f324626f7c7022d4f0c1eb376a8",
+      "expected": "FAILURE",
+      "receipt": {
+        "hash": "0x8dd91ea3b969d0395484729890e031a24a261f324626f7c7022d4f0c1eb376a8",
+        "from_address": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+        "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+        "status": 7,
+        "statusName": "FINALIZED",
+        "txExecutionResultName": "FINISHED_WITH_ERROR",
+        "created_at": "2026-11-30T12:09:20.959105+00:00",
+        "nonce": 2,
+        "consensus_data": {
+          "votes": {
+            "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+            "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+            "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+            "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+            "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+          },
+          "leader_receipt": [
+            {
+              "execution_result": "ERROR",
+              "vote": null,
+              "mode": "leader",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            },
+            {
+              "execution_result": "ERROR",
+              "vote": "agree",
+              "mode": "validator",
+              "result": {
+                "status": "contract_error",
+                "payload": "exit_code 1"
+              }
+            }
+          ]
+        },
+        "call": "{\"\":\"respond\"\"args\":[\"0x89d80e75656c64de9c641c47c1d2ab013437d5a3:workshop-admission\",true,]}"
+      },
+      "observed": "FAILURE"
+    }
+  },
+  "snapshots": {
+    "lock": {
+      "claimed": [],
+      "cursor": 0,
+      "roster": [
+        "0x698f2eba8819e53a899425de5c343d8d921479ec",
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3",
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16"
+      ],
+      "round": 6686979,
+      "seats": 1,
+      "skipped": [],
+      "state": "LOCKED"
+    },
+    "ranked": {
+      "beacon": {
+        "randomness": "774aee3b7b38215e09ab77c8c59d3c9539c27ad24ba0c729802ada75c870321d",
+        "round": 6686979,
+        "signature": "96167936df89a370bdb992c6648cf55c00b58c349405faa55c4c88a7e11e95aca6170b815c1dd8a3de6d111256b7036e03d00c9672cb8f315b888b3988093a725224f38c932d364e9127f1ef7d43d197576b8e0ed9c6a798ab43888745bf95df"
+      },
+      "claimed": [],
+      "cursor": 0,
+      "deadline": 1796041298,
+      "order": [
+        "0x698f2eba8819e53a899425de5c343d8d921479ec",
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16",
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3"
+      ],
+      "roster": [
+        "0x698f2eba8819e53a899425de5c343d8d921479ec",
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3",
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16"
+      ],
+      "round": 6686979,
+      "seats": 1,
+      "skipped": [],
+      "state": "OFFERING"
+    },
+    "closed": {
+      "beacon": {
+        "randomness": "774aee3b7b38215e09ab77c8c59d3c9539c27ad24ba0c729802ada75c870321d",
+        "round": 6686979,
+        "signature": "96167936df89a370bdb992c6648cf55c00b58c349405faa55c4c88a7e11e95aca6170b815c1dd8a3de6d111256b7036e03d00c9672cb8f315b888b3988093a725224f38c932d364e9127f1ef7d43d197576b8e0ed9c6a798ab43888745bf95df"
+      },
+      "claimed": [
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16"
+      ],
+      "cursor": 2,
+      "deadline": 0,
+      "order": [
+        "0x698f2eba8819e53a899425de5c343d8d921479ec",
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16",
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3"
+      ],
+      "roster": [
+        "0x698f2eba8819e53a899425de5c343d8d921479ec",
+        "0x89d80e75656c64de9c641c47c1d2ab013437d5a3",
+        "0xccc0381b13cec98e58f28954e9fa837c08d50e16"
+      ],
+      "round": 6686979,
+      "seats": 1,
+      "skipped": [
+        {
+          "reason": "DECLINED",
+          "wallet": "0x698f2eba8819e53a899425de5c343d8d921479ec"
+        }
+      ],
+      "state": "CLOSED"
+    }
+  },
+  "funding": [
+    {
+      "address": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+      "method": "sim_fundAccount",
+      "requestedWei": "1000000000000000000",
+      "beforeWei": "0",
+      "afterWei": "1000000000000000000",
+      "result": "0xcbb6f7349fd78eda4b2bfed6263784bca25b1834d65ac06848af81f6417bd03c"
+    },
+    {
+      "address": "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+      "method": "sim_fundAccount",
+      "requestedWei": "1000000000000000000",
+      "beforeWei": "0",
+      "afterWei": "1000000000000000000",
+      "result": "0x0af10c237dfb4d3f835c35b32e5b3a2846c6b99c0331cd6a78f1e70ee1214ea5"
+    },
+    {
+      "address": "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16",
+      "method": "sim_fundAccount",
+      "requestedWei": "1000000000000000000",
+      "beforeWei": "0",
+      "afterWei": "1000000000000000000",
+      "result": "0x0118373efdeb2ac59832de4e2f94b50a444f5f074e6862f5d4ebff9d817ca43f"
+    }
+  ],
+  "complete": true,
+  "actors": [
+    "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+    "0x698F2EbA8819e53A899425De5c343D8d921479ec",
+    "0xCCC0381B13CEc98e58f28954E9FA837C08D50e16"
+  ],
+  "deployment": {
+    "hash": "0x12586af32de073cb0ea212bf29c04f2b84282deeed787e35afd5a1b90a875594",
+    "receipt": {
+      "hash": "0x12586af32de073cb0ea212bf29c04f2b84282deeed787e35afd5a1b90a875594",
+      "from_address": "0x89D80e75656C64DE9c641c47C1D2ab013437D5a3",
+      "to_address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+      "status": 7,
+      "statusName": "FINALIZED",
+      "txExecutionResultName": "FINISHED_WITH_RETURN",
+      "created_at": "2026-11-30T12:02:35.395303+00:00",
+      "consensus_data": {
+        "votes": {
+          "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+          "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+          "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+          "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+          "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+        },
+        "leader_receipt": [
+          {
+            "execution_result": "SUCCESS",
+            "vote": null,
+            "mode": "leader",
+            "result": {
+              "status": "return",
+              "readable": "null"
+            }
+          },
+          {
+            "execution_result": "ERROR",
+            "vote": "idle",
+            "mode": "validator",
+            "result": {
+              "status": "contract_error",
+              "payload": "idle"
+            }
+          }
+        ]
+      },
+      "call": "{}"
+    }
+  },
+  "sourceSha256": "0b4806606b9c549c67ece3c81f790a99ad753ddc0d215fbceda02613e2e3ef7a",
+  "sourcePath": "contracts/beacon_queue.py",
+  "address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+  "completedAt": "2026-11-30T12:10:02.526Z",
+  "keyCleanup": {
+    "removed": true,
+    "published": false
+  }
+}

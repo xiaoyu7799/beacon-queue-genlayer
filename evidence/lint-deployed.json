@@ -1,0 +1,28 @@
+{
+  "address": "0x2dc9aa4A7a9952a80ceE641e1a442A39d7057B67",
+  "chainId": 61999,
+  "localSource": "contracts/beacon_queue.py",
+  "deploymentTransaction": "0x12586af32de073cb0ea212bf29c04f2b84282deeed787e35afd5a1b90a875594",
+  "deployedSourceSha256": "0b4806606b9c549c67ece3c81f790a99ad753ddc0d215fbceda02613e2e3ef7a",
+  "localSourceSha256": "0b4806606b9c549c67ece3c81f790a99ad753ddc0d215fbceda02613e2e3ef7a",
+  "sourceMatches": true,
+  "sdkDeclaration": "# { \"Depends\": \"py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6\" }",
+  "command": "genvm-lint check <byte-for-byte deployed source> --json",
+  "tool": "genvm-lint, version 0.11.0",
+  "exitCode": 0,
+  "output": {
+    "ok": true,
+    "lint": {
+      "ok": true,
+      "passed": 3
+    },
+    "validate": {
+      "ok": true,
+      "contract": "BeaconQueue",
+      "methods": 5,
+      "view_methods": 1,
+      "write_methods": 4,
+      "ctor_params": 0
+    }
+  }
+}
