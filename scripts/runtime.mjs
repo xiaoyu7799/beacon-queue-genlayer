@@ -42,14 +42,14 @@ export async function finalized(hashValue,onStatus=()=>{}){
 export async function chain(){assert.equal(BigInt(await publicClient.request({method:'eth_chainId'})),61999n);}
 export async function read(address,functionName,args=[]){const v=await retryRead(()=>publicClient.readContract({address,functionName,args,transactionHashVariant:TransactionHashVariant.LATEST_FINAL}));return typeof v==='string'?JSON.parse(v):v;}
 export async function startRun(number){
- await chain();await mkdir('evidence',{recursive:true});let log;
- try{log=JSON.parse(await readFile('evidence/live.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;log={network:{chainId:61999,rpc:'https://studio.genlayer.com/api',sdk:'genlayer-js@2.0.0'},startedAt:new Date().toISOString(),operations:{},snapshots:{},funding:[],complete:false};}
+ await chain();await mkdir('artifacts',{recursive:true,mode:0o700});let log;
+ try{log=JSON.parse(await readFile('artifacts/live.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;log={network:{chainId:61999,rpc:'https://studio.genlayer.com/api',sdk:'genlayer-js@2.0.0'},startedAt:new Date().toISOString(),operations:{},snapshots:{},funding:[],complete:false};}
  let pendingSave = Promise.resolve();
  const save = () => {
   const contents = encode(log)+'\n';
   pendingSave = pendingSave.then(async () => {
-   await writeFile('evidence/live.json.tmp',contents);
-   await rename('evidence/live.json.tmp','evidence/live.json');
+   await writeFile('artifacts/live.json.tmp',contents);
+   await rename('artifacts/live.json.tmp','artifacts/live.json');
   });
   return pendingSave;
  };
@@ -74,24 +74,42 @@ export async function ensureDeployment(run){
  const tx=await finalized(run.log.deployment.hash,s=>console.log('DEPLOY',s));run.log.deployment.receipt=slim(tx);await run.save();assert(success(tx),'Deployment failed');const address=tx.to_address||tx.data?.contract_address||tx.recipient;assert(/^0x[0-9a-fA-F]{40}$/.test(address||'')&&!/^0x0{40}$/.test(address));assert.equal(await deployedCode(address),source);run.log.address=address;await run.save();await writeFile('deployment.json',encode({...run.log.network,address,transaction:run.log.deployment.hash,sourceSha256:digest,source:sourcePath})+'\n');return address;
 }
 export async function verifyRun(){
- await chain();const log=JSON.parse(await readFile('evidence/live.json','utf8'));assert(log.complete,'Acceptance not complete');const source=await readFile(log.sourcePath,'utf8');assert.equal(hash(source),log.sourceSha256);assert.equal(await deployedCode(log.address),source);const verified=[];
- const cases = [['deploy', log.deployment], ...Object.entries(log.operations)];
- const receipts = await Promise.all(cases.map(async ([tag, entry]) => {
-  const tx = await finalized(entry.hash);
-  const expected = entry.expected ?? 'SUCCESS';
-  const receipt = leaderReceipt(tx);
-  assert(expected === 'SUCCESS' ? success(tx) : failure(tx), tag);
-  assert.equal(tx.to_address.toLowerCase(), log.address.toLowerCase(), tag);
-  if (entry.actor) assert.equal(tx.from_address.toLowerCase(), entry.actor.toLowerCase(), tag);
-  if (tag === 'deploy' || (['activate','rank'].includes(entry.function) && expected === 'SUCCESS')) {
-   assert(Object.values(tx.consensus_data.votes).filter(v => v === 'agree').length >= 2, tag);
+ await chain();
+ const evidence=JSON.parse(await readFile('evidence/verification.json','utf8'));
+ const deployment=JSON.parse(await readFile('deployment.json','utf8'));
+ assert.equal(evidence.chainId,61999);
+ assert.equal(deployment.chainId,61999);
+ assert.equal(evidence.sourceMatches,true);
+ assert.equal(evidence.address.toLowerCase(),deployment.address.toLowerCase());
+ assert.equal(evidence.sourceSha256,deployment.sourceSha256);
+ const source=await readFile(deployment.source,'utf8');
+ assert.equal(hash(source),deployment.sourceSha256);
+ assert.equal(await deployedCode(deployment.address),source);
+ const deployEntry=evidence.transactions.find(entry=>entry.tag==='deploy');
+ assert(deployEntry,'Missing deployment transaction evidence');
+ assert.equal(deployEntry.hash,deployment.transaction);
+ const verified=await Promise.all(evidence.transactions.map(async entry=>{
+  assert.equal(entry.status,'FINALIZED',entry.tag);
+  const tx=await finalized(entry.hash);
+  const receipt=leaderReceipt(tx);
+  assert.equal(tx.statusName||tx.status,'FINALIZED',entry.tag);
+  assert.equal(receipt.execution_result,entry.execution,entry.tag);
+  assert.equal(tx.to_address.toLowerCase(),deployment.address.toLowerCase(),entry.tag);
+  assert.equal(tx.from_address.toLowerCase(),entry.actor.toLowerCase(),entry.tag);
+  const contractError=receipt.genvm_result?.stderr?.match(/^ValueError: ([A-Z_]+)$/m)?.[1];
+  assert.equal(contractError??null,entry.contractError??null,entry.tag);
+  assert.deepEqual(resultSummary(receipt.result),entry.result,entry.tag);
+  assert.deepEqual(Object.keys(receipt.eq_outputs??{}),entry.equivalenceOutputs??[],entry.tag);
+  assert.deepEqual(tx.consensus_data?.votes??{},entry.votes??{},entry.tag);
+  if(entry.tag==='deploy'||(['activate','rank'].includes(entry.function)&&entry.execution==='SUCCESS')){
+   assert(Object.values(tx.consensus_data.votes).filter(v=>v==='agree').length>=2,entry.tag);
   }
-  return {tag, hash:entry.hash, function:entry.function ?? 'deploy', status:'FINALIZED',
-          execution:receipt.execution_result, result:resultSummary(receipt.result), actor:tx.from_address,
-          contractError:receipt.genvm_result?.stderr?.match(/^ValueError: ([A-Z_]+)$/m)?.[1],
-          equivalenceOutputs:Object.keys(receipt.eq_outputs ?? {}),
-          votes:tx.consensus_data.votes};
+  return {tag:entry.tag,hash:entry.hash,function:entry.function,status:'FINALIZED',
+   execution:receipt.execution_result,result:resultSummary(receipt.result),actor:tx.from_address,
+   ...(contractError?{contractError}:{}),equivalenceOutputs:Object.keys(receipt.eq_outputs??{}),
+   votes:tx.consensus_data.votes,createdAt:tx.created_at};
  }));
- verified.push(...receipts);
- console.log('VERIFIED',verified.length,'finalized transactions',log.address);return {log,verified};
+ console.log('VERIFIED',verified.length,'finalized transactions',deployment.address);
+ return {log:{address:deployment.address,sourceSha256:deployment.sourceSha256,
+  finalizedCases:evidence.finalizedCases,finalizedDraw:evidence.finalizedDraw,drawKey:evidence.drawKey},verified};
 }
